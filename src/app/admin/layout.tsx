@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       {/* Sidebar */}
       <aside className="w-64 bg-primary text-beige flex flex-col shadow-xl">
         <div className="flex items-center gap-2 px-6 py-6 border-b border-cocoa-700">
-          <Image src="/logo.png" alt="AMD Logo" width={32} height={32} className="object-contain" />
+          <Image src="/logo.png" alt={t("common.logo_alt")} width={32} height={32} className="object-contain" />
           <span className="text-2xl font-bold text-accent font-['var(--font-dancing-script)'] tracking-normal">AMD</span>
         </div>
         

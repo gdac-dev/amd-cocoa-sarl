@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getTranslation } from "@/lib/translations";
 
 export default async function AdminDashboardPage() {
-  const { t } = await getTranslation();
+  const { t, intlLocale } = await getTranslation();
   const usersCount = await prisma.user.count();
   const ordersCount = await prisma.order.count();
   const productsCount = await prisma.product.count();
@@ -58,7 +58,7 @@ export default async function AdminDashboardPage() {
         <div className="bg-white p-6 rounded-xl border border-cocoa-100 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-cocoa-500">{t("admin.total_revenue")}</p>
-            <p className="text-3xl font-bold text-primary mt-2">{totalRevenue.toLocaleString("fr-FR")} XAF</p>
+            <p className="text-3xl font-bold text-primary mt-2">{totalRevenue.toLocaleString(intlLocale)} XAF</p>
           </div>
           <div className="p-4 bg-amber-50 rounded-full flex items-center justify-center">
             <span className="text-xs font-extrabold text-amber-600 tracking-tight">XAF</span>
@@ -114,7 +114,7 @@ export default async function AdminDashboardPage() {
                  {recentChatbotLogs.map(log => (
                    <li key={log.id} className="p-4 hover:bg-amber-50/30 transition-colors flex justify-between items-center">
                      <p className="text-sm text-primary">"{log.query}"</p>
-                     <p className="text-xs text-cocoa-400">{log.createdAt.toLocaleDateString()}</p>
+                     <p className="text-xs text-cocoa-400">{log.createdAt.toLocaleDateString(intlLocale)}</p>
                    </li>
                  ))}
                </ul>

@@ -31,14 +31,58 @@
     "best_sellers": "Our Best Sellers",
     "best_sellers_desc": "Curated selections loved by masters. Experience the finest notes of our meticulously roasted cocoa.",
     "amd_diff": "The AMD Difference",
-    "amd_diff_desc": "Every bean is a testament to our dedication. We directly partner with heritage farms to bring you unparalleled purity and complex flavor profiles. Elevate your craft, taste the distinction."
+    "amd_diff_desc": "Every bean is a testament to our dedication. We directly partner with heritage farms to bring you unparalleled purity and complex flavor profiles. Elevate your craft, taste the distinction.",
+    "runway": {
+      "eyebrow": "AMD Cocoa · The Collection",
+      "title_1": "From the farm",
+      "title_2": "to your table.",
+      "look": "Product",
+      "add": "Add to cart",
+      "added": "Added ✓",
+      "view": "View details",
+      "qty": "Quantity",
+      "in_stock": "in stock",
+      "prev": "Previous product",
+      "next": "Next product",
+      "drag": "Drag to walk the runway"
+    }
   },
   "hero": {
     "title_part1": "The Pinnacle of",
     "title_part2": "Premium Cocoa",
     "subtitle": "Discover exceptionally crafted artisanal chocolate, raw beans, and pure ingredients sourced from the world's finest origins.",
     "shop_now": "Shop Now",
-    "explore_bestsellers": "Explore Bestsellers"
+    "explore_bestsellers": "Explore Bestsellers",
+    "anim": {
+      "eyebrow": "From Cameroon's finest farms",
+      "swipe": "Swipe to explore",
+      "prev": "Previous scene",
+      "next": "Next scene",
+      "pause": "Pause animation",
+      "play": "Play animation",
+      "scenes": {
+        "pod": {
+          "label": "The Pod",
+          "title": "Born in the heart of Cameroon",
+          "text": "Hand-harvested cocoa pods, picked at peak ripeness by our partner farmers."
+        },
+        "beans": {
+          "label": "The Bean",
+          "title": "Fermented, sun-dried, slow-roasted",
+          "text": "Every bean is patiently transformed to unlock deep, complex aromas."
+        },
+        "craft": {
+          "label": "The Craft",
+          "title": "From paste to pure butter",
+          "text": "Stone-ground into silky paste, pressed into pure cocoa butter and fine powder."
+        },
+        "treasure": {
+          "label": "The Treasure",
+          "title": "The Pinnacle of Premium Cocoa",
+          "text": "Artisanal chocolate, butter and powder — crafted for true connoisseurs."
+        }
+      }
+    }
   },
   "catalogue": {
     "title": "Catalogue",
@@ -50,7 +94,13 @@
     "filter_popularity": "Popularity",
     "add_to_cart": "Add to Cart",
     "no_products": "No products found.",
-    "no_products_hint": "Try different search terms or categories."
+    "no_products_hint": "Try different search terms or categories.",
+    "view_more": "View more",
+    "add_short": "Add",
+    "back_to_catalogue": "Back to catalogue",
+    "uncategorized": "Uncategorized",
+    "total_price": "Total Price",
+    "qty_and_unit": "Quantity & Unit:"
   },
   "cart": {
     "title": "Your Cart",
@@ -60,7 +110,9 @@
     "remove": "Remove",
     "subtotal": "Subtotal",
     "shipping_taxes": "Shipping and taxes calculated at checkout.",
-    "checkout": "Checkout securely"
+    "checkout": "Checkout securely",
+    "decrease_qty": "Decrease quantity",
+    "increase_qty": "Increase quantity"
   },
   "auth": {
     "login_title": "Account Access",
@@ -115,7 +167,17 @@
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "send": "Send Message"
+    "send": "Send Message",
+    "sent_title": "Message Sent!",
+    "sent_desc": "Thank you for reaching out. We have sent a confirmation to your email address and will reply shortly.",
+    "send_another": "Send another message",
+    "name_label": "Name *",
+    "email_label": "Email Address *",
+    "phone_label": "Phone Number",
+    "optional": "(Optional)",
+    "message_label": "Message *",
+    "sending": "Sending...",
+    "submit_error": "Failed to submit. Please try again."
   },
   "about": {
     "intro": "At AMD Cocoa, we believe that the world's finest chocolate begins with the most extraordinary beans.",
@@ -163,7 +225,16 @@
     "subtotal": "Subtotal",
     "shipping": "Shipping",
     "shipping_later": "Determined later",
-    "total": "Total"
+    "total": "Total",
+    "wa_greeting": "Hello AMD Cocoa! I would like to place an order:",
+    "wa_order_summary": "Order Summary",
+    "wa_total_due": "Total Due",
+    "wa_customer_details": "Customer Details",
+    "wa_name": "Name",
+    "wa_phone": "Phone",
+    "wa_address": "Address",
+    "wa_city": "City",
+    "wa_email": "Email"
   },
   "seller": {
     "dashboard_title": "Seller Dashboard",
@@ -207,13 +278,17 @@
     "form_name": "Product Name",
     "form_category": "Category",
     "form_select_category": "Select Category...",
-    "form_price": "Price ($)",
+    "form_price": "Price (FCFA)",
     "form_stock": "Stock",
     "form_short_desc": "Short Description",
     "form_full_desc": "Full Description",
     "form_saving": "Saving...",
     "form_save": "Save Product",
-    "form_cancel": "Cancel"
+    "form_cancel": "Cancel",
+    "brand_label": "AMD Seller",
+    "edit_product_title": "Edit Product",
+    "edit_product_desc": "Update your product details.",
+    "profile_updated": "Profile updated successfully!"
   },
   "about_new": {
     "hero_desc": "Rooted in tradition, powered by innovation. We bring the finest premium cocoa from the heart of Africa directly to the world, empowering our farming communities every step of the way.",
@@ -342,7 +417,22 @@
     "settings_email": "Email Address",
     "settings_password": "New Password",
     "settings_password_hint": "Leave blank to keep current password",
-    "settings_save": "Save Changes & Relogin"
+    "settings_save": "Save Changes & Relogin",
+    "new_product_desc": "Add a new product to the catalog.",
+    "edit_product_title": "Edit Product",
+    "edit_product_desc": "Update product details, pricing, and stock.",
+    "back_to_users": "Back to Users",
+    "joined": "Joined",
+    "email_verified": "Email Verified",
+    "unverified": "Unverified",
+    "seller_approved": "Seller Approved",
+    "pending_approval": "Pending Approval",
+    "active": "Active",
+    "deactivate_account": "Deactivate Account",
+    "activate_account": "Activate Account",
+    "delete_user_completely": "Delete User Completely",
+    "listed_products": "Listed Products ({count})",
+    "user_no_products": "This user has not listed any products."
   },
   "product_form": {
     "product_name": "Product Name",
@@ -367,12 +457,58 @@
     "placeholder": "Ask a question...",
     "thinking": "Thinking...",
     "fallback": "I'm sorry, I couldn't process your request right now. Please try again or contact our support team.",
-    "error_logged": "I've noted your question for our support team to review."
+    "error_logged": "I've noted your question for our support team to review.",
+    "toggle_chat": "Toggle Chatbot",
+    "whatsapp_aria": "Contact us on WhatsApp"
   },
   "payment_methods": {
     "mobile_money": "Mobile Money",
     "orange_money": "Orange Money",
     "cash_on_delivery": "Cash on Delivery",
     "bank_transfer": "Bank Transfer"
+  },
+  "common": {
+    "close": "Close",
+    "logo_alt": "AMD Logo",
+    "product_alt": "Product",
+    "not_available": "N/A",
+    "in_stock_count": "{count} in stock",
+    "toggle_menu": "Toggle menu"
+  },
+  "roles": {
+    "USER": "Customer",
+    "ADMIN": "Admin"
+  },
+  "order_status": {
+    "PENDING": "Pending",
+    "PAID": "Paid",
+    "SHIPPED": "Shipped",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled"
+  },
+  "errors": {
+    "unauthorized": "Unauthorized.",
+    "user_not_found": "User not found.",
+    "passwords_mismatch": "New passwords do not match.",
+    "password_min": "Password must be at least 6 characters.",
+    "current_password_required": "Current password is required to set a new password.",
+    "current_password_incorrect": "Current password is incorrect.",
+    "no_changes": "No changes to save.",
+    "invalid_credentials": "Invalid credentials.",
+    "verify_email_first": "Please verify your email first.",
+    "invalid_or_expired_code": "Invalid or expired code.",
+    "complete_recaptcha": "Please complete the reCAPTCHA.",
+    "user_exists": "User already exists with this email.",
+    "server_error": "Internal server error.",
+    "missing_email_or_code": "Missing email or code.",
+    "account_not_found": "Account not found. Please register again.",
+    "no_active_code": "No active code found. Please request a new one.",
+    "code_expired": "Code has expired. Please request a new one.",
+    "incorrect_code": "Incorrect code. Please try again.",
+    "email_missing_register": "Email address is missing. Please go back and register again.",
+    "no_account_email": "No account found with this email.",
+    "email_send_failed": "Failed to send verification email. Please try again in a moment.",
+    "reset_sent": "If an account exists, a reset code has been sent.",
+    "resend_success": "A new verification code has been sent."
   }
 }

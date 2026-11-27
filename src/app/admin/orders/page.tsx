@@ -11,11 +11,18 @@ async function updateStatus(formData: FormData) {
 }
 
 export default async function AdminOrdersPage() {
-  const { t } = await getTranslation();
+  const { t, intlLocale } = await getTranslation();
   const orders = await prisma.order.findMany({
     orderBy: { createdAt: "desc" },
     include: { items: true }
   });
+
+  const paymentLabels: Record<string, string> = {
+    "Mobile Money": t("payment_methods.mobile_money"),
+    "Orange Money": t("payment_methods.orange_money"),
+    "Cash on Delivery": t("payment_methods.cash_on_delivery"),
+    "Bank Transfer": t("payment_methods.bank_transfer"),
+  };
 
   return (
     <div>
@@ -40,7 +47,7 @@ export default async function AdminOrdersPage() {
               <tr key={order.id} className="hover:bg-amber-50/20">
                 <td className="p-4">
                    <p className="text-xs text-cocoa-400 font-mono mb-1">{order.id}</p>
-                   <p className="text-sm font-medium">{order.createdAt.toLocaleDateString()}</p>
+                   <p className="text-sm font-medium">{order.createdAt.toLocaleDateString(intlLocale)}</p>
                    <p className="text-xs text-cocoa-500 mt-1">{order.items.length} {t("admin.items_count")}</p>
                 </td>
                 <td className="p-4">
@@ -48,8 +55,8 @@ export default async function AdminOrdersPage() {
                    <p className="text-sm text-cocoa-500">{order.customerPhone}</p>
                    <p className="text-xs text-cocoa-400">{order.customerCity}</p>
                 </td>
-                <td className="p-4 font-bold text-accent-secondary">{order.totalPrice.toLocaleString("fr-FR")} XAF</td>
-                <td className="p-4 text-sm">{order.paymentMethod}</td>
+                <td className="p-4 font-bold text-accent-secondary">{order.totalPrice.toLocaleString(intlLocale)} XAF</td>
+                <td className="p-4 text-sm">{paymentLabels[order.paymentMethod] || order.paymentMethod}</td>
                 <td className="p-4">
                   <form action={updateStatus} className="flex flex-col space-y-2">
                     <input type="hidden" name="id" value={order.id} />
@@ -62,11 +69,11 @@ export default async function AdminOrdersPage() {
                         'text-green-600 bg-green-50 border-green-200'
                       }`}
                     >
-                      <option value="PENDING">PENDING</option>
-                      <option value="PAID">PAID</option>
-                      <option value="SHIPPED">SHIPPED</option>
-                      <option value="DELIVERED">DELIVERED</option>
-                      <option value="CANCELLED">CANCELLED</option>
+                      <option value="PENDING">{t("order_status.PENDING")}</option>
+                      <option value="PAID">{t("order_status.PAID")}</option>
+                      <option value="SHIPPED">{t("order_status.SHIPPED")}</option>
+                      <option value="DELIVERED">{t("order_status.DELIVERED")}</option>
+                      <option value="CANCELLED">{t("order_status.CANCELLED")}</option>
                     </select>
                     <button type="submit" className="text-xs text-accent hover:underline text-left">{t("admin.update")}</button>
                   </form>

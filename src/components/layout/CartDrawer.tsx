@@ -44,6 +44,7 @@ export function CartDrawer() {
             </h2>
             <button
               onClick={() => setIsCartOpen(false)}
+              aria-label={t("common.close")}
               className="text-cocoa-400 hover:text-primary transition-colors focus:outline-none"
             >
               <X className="h-6 w-6" />
@@ -89,6 +90,7 @@ export function CartDrawer() {
                         <div className="flex items-center border border-cocoa-200 rounded-md">
                           <button
                             onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            aria-label={t("cart.decrease_qty")}
                             className="p-1 px-2 text-cocoa-500 hover:text-primary transition-colors"
                           >
                             <Minus className="h-3 w-3" />
@@ -96,6 +98,7 @@ export function CartDrawer() {
                           <span className="px-2 font-medium text-primary">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            aria-label={t("cart.increase_qty")}
                             className="p-1 px-2 text-cocoa-500 hover:text-primary transition-colors"
                           >
                             <Plus className="h-3 w-3" />

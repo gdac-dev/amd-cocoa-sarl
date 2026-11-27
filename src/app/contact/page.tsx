@@ -23,7 +23,7 @@ export default function ContactPage() {
         body: JSON.stringify(Object.fromEntries(formData)),
       });
 
-      if (!res.ok) throw new Error("Failed to submit. Please try again.");
+      if (!res.ok) throw new Error(t("contact.submit_error"));
       setSuccess(true);
       e.currentTarget.reset();
     } catch (err: any) {
@@ -44,10 +44,10 @@ export default function ContactPage() {
         {success ? (
           <div className="bg-green-50 border border-green-200 text-green-700 p-8 rounded-xl shadow-sm text-center">
             <CheckCircle2 className="w-12 h-12 text-green-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold mb-2">Message Sent!</h2>
-            <p>Thank you for reaching out. We have sent a confirmation to your email address and will reply shortly.</p>
+            <h2 className="text-2xl font-bold mb-2">{t("contact.sent_title")}</h2>
+            <p>{t("contact.sent_desc")}</p>
             <button onClick={() => setSuccess(false)} className="mt-6 text-sm font-bold text-accent hover:underline">
-              Send another message
+              {t("contact.send_another")}
             </button>
           </div>
         ) : (
@@ -60,19 +60,19 @@ export default function ContactPage() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-primary mb-1">Name *</label>
+                <label className="block text-sm font-medium text-primary mb-1">{t("contact.name_label")}</label>
                 <input required name="name" type="text" className="w-full px-4 py-3 border border-cocoa-200 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-all" />
               </div>
               <div className="md:col-span-1">
-                <label className="block text-sm font-medium text-primary mb-1">Email Address *</label>
+                <label className="block text-sm font-medium text-primary mb-1">{t("contact.email_label")}</label>
                 <input required name="email" type="email" className="w-full px-4 py-3 border border-cocoa-200 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-all" />
               </div>
               <div className="md:col-span-1">
-                <label className="block text-sm font-medium text-primary mb-1">Phone Number <span className="text-cocoa-400 font-normal">(Optional)</span></label>
+                <label className="block text-sm font-medium text-primary mb-1">{t("contact.phone_label")} <span className="text-cocoa-400 font-normal">{t("contact.optional")}</span></label>
                 <input name="phone" type="tel" className="w-full px-4 py-3 border border-cocoa-200 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-all" />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-primary mb-1">Message *</label>
+                <label className="block text-sm font-medium text-primary mb-1">{t("contact.message_label")}</label>
                 <textarea required name="message" rows={5} className="w-full px-4 py-3 border border-cocoa-200 rounded-lg focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-all"></textarea>
               </div>
             </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
               type="submit" 
               className="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold py-4 mt-2 rounded-lg hover:bg-primary-light active:scale-[0.98] transition-all disabled:opacity-70 disabled:cursor-not-allowed"
             >
-               {isSubmitting ? "Sending..." : "Send Message"}
+               {isSubmitting ? t("contact.sending") : t("contact.send")}
                <Send className="w-4 h-4" />
             </button>
           </form>

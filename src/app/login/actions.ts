@@ -5,6 +5,7 @@ import { AuthError } from "next-auth";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { send2FACode } from "@/lib/email";
+import { getTranslation } from "@/lib/translations";
 
 function getRedirectPath(user: { isSeller: boolean; isApproved: boolean; role: string }) {
   if (user.role === "ADMIN") return "/admin";
@@ -16,19 +17,20 @@ export async function preAuthenticate(
   prevState: any,
   formData: FormData
 ) {
+  const { t } = await getTranslation();
   const email = (formData.get("email") as string)?.trim();
   const password = formData.get("password") as string;
 
   try {
     const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) return { error: "Invalid credentials." };
+    if (!user) return { error: t("errors.invalid_credentials") };
 
     const passwordsMatch = await bcrypt.compare(password, user.passwordHash);
-    if (!passwordsMatch) return { error: "Invalid credentials." };
+    if (!passwordsMatch) return { error: t("errors.invalid_credentials") };
 
     // Block unverified users
     if (user.isEmailVerified === false) {
-      return { error: "Please verify your email first.", needsVerification: true, email };
+      return { error: t("errors.verify_email_first"), needsVerification: true, email };
     }
 
     if (user.twoFactorEnabled) {
@@ -55,7 +57,7 @@ export async function preAuthenticate(
       throw error; // Must rethrow for Next.js to handle the redirect
     }
     if (error instanceof AuthError) {
-      return { error: "Invalid credentials." };
+      return { error: t("errors.invalid_credentials") };
     }
     throw error;
   }
@@ -65,12 +67,13 @@ export async function verify2FA(
   prevState: any,
   formData: FormData
 ) {
+  const { t } = await getTranslation();
   const email = (formData.get("email") as string)?.trim();
   const code = formData.get("code") as string;
 
   try {
     const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) return { error: "Invalid credentials." };
+    if (!user) return { error: t("errors.invalid_credentials") };
 
     const redirectTo = getRedirectPath(user);
 
@@ -84,6 +87,6 @@ export async function verify2FA(
     if (error instanceof Error && error.message.includes("NEXT_REDIRECT")) {
       throw error;
     }
-    return { error: "Invalid or expired code." };
+    return { error: t("errors.invalid_or_expired_code") };
   }
 }

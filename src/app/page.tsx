@@ -1,5 +1,6 @@
 import { Hero } from "@/components/ui/Hero";
 import { ProductCard } from "@/components/ui/ProductCard";
+import { ProductRunway } from "@/components/ui/ProductRunway";
 import { prisma } from "@/lib/prisma";
 import { getTranslation } from "@/lib/translations";
 import Link from "next/link";
@@ -15,9 +16,28 @@ export default async function Home() {
 
   const categories = await prisma.category.findMany();
 
+  const runwayProducts = await prisma.product.findMany({
+    take: 6,
+    orderBy: { createdAt: "asc" },
+    include: { category: true },
+  });
+
   return (
     <div className="flex flex-col min-h-screen">
       <Hero />
+
+      <ProductRunway
+        products={runwayProducts.map((p) => ({
+          id: p.id,
+          name: p.name,
+          price: p.price,
+          shortDescription: p.shortDescription,
+          image: p.image,
+          stock: p.stock,
+          unit: p.unit,
+          category: p.category ? { name: p.category.name } : null,
+        }))}
+      />
       
       {/* Dynamic Categories Section */}
       <section className="pt-16 pb-8 bg-beige">

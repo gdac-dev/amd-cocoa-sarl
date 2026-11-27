@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProductDetailsClient } from "./ProductDetailsClient";
+import { getTranslation } from "@/lib/translations";
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const { t } = await getTranslation();
   const product = await prisma.product.findUnique({
     where: { id },
     include: { category: true, seller: true }
@@ -18,7 +20,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <div className="bg-beige min-h-screen py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link href="/catalogue" className="inline-flex items-center text-cocoa-500 hover:text-primary mb-8 font-medium transition-colors">
-          <ArrowLeft className="w-5 h-5 mr-2" /> Retour au catalogue
+          <ArrowLeft className="w-5 h-5 mr-2" /> {t("catalogue.back_to_catalogue")}
         </Link>
 
         <div className="bg-white rounded-2xl shadow-sm border border-cocoa-100 overflow-hidden">
@@ -33,7 +35,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             </div>
             <div className="p-8 md:p-12 flex flex-col justify-center">
               <div className="uppercase tracking-wider text-xs font-bold text-accent mb-2">
-                {product.category?.name || "Uncategorized"}
+                {product.category?.name || t("catalogue.uncategorized")}
               </div>
               <h1 className="text-3xl md:text-5xl font-extrabold text-primary mb-4">
                 {product.name}

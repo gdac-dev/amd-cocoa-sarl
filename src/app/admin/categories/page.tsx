@@ -81,7 +81,7 @@ export default async function AdminCategoriesPage() {
                <label className="block text-sm font-medium mb-1">{t("admin.description")}</label>
                <textarea name="description" rows={3} className="w-full px-3 py-2 rounded bg-cocoa-800 border border-cocoa-700 text-white focus:outline-none focus:border-accent"></textarea>
              </div>
-             <button type="submit" className="w-full bg-accent text-primary font-bold py-2 rounded hover:bg-[#d4a844] transition-colors mt-4">
+             <button type="submit" className="w-full bg-accent text-white font-bold py-2 rounded hover:bg-accent-secondary transition-colors mt-4">
                {t("admin.save_category")}
              </button>
            </form>

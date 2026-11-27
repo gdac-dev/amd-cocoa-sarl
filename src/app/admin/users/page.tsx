@@ -29,7 +29,7 @@ async function approveSeller(formData: FormData) {
 }
 
 export default async function AdminUsersPage() {
-  const { t } = await getTranslation();
+  const { t, intlLocale } = await getTranslation();
   const users = await prisma.user.findMany({
     orderBy: { createdAt: "desc" }
   });
@@ -57,12 +57,12 @@ export default async function AdminUsersPage() {
             {users.map(user => (
               <tr key={user.id} className="hover:bg-amber-50/20">
                 <td className="p-4">
-                   <p className="font-bold text-primary">{user.name || "N/A"}</p>
+                   <p className="font-bold text-primary">{user.name || t("common.not_available")}</p>
                 </td>
                 <td className="p-4 text-sm text-cocoa-500">{user.email}</td>
                 <td className="p-4">
                   <span className={`px-2 py-1 rounded text-xs font-bold ${user.role === 'ADMIN' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800'}`}>
-                    {user.role}
+                    {t(`roles.${user.role}`)}
                   </span>
                   {user.isSeller && (
                     <span className={`ml-1 px-2 py-1 rounded text-xs font-bold ${user.isApproved ? 'bg-amber-100 text-amber-700' : 'bg-orange-100 text-orange-700'}`}>
@@ -78,7 +78,7 @@ export default async function AdminUsersPage() {
                     <span className="px-2 py-1 rounded-full text-xs font-semibold bg-gray-200 text-gray-700">{t("admin.deactivated")}</span>
                   )}
                 </td>
-                <td className="p-4 text-sm text-cocoa-500">{user.createdAt.toLocaleDateString()}</td>
+                <td className="p-4 text-sm text-cocoa-500">{user.createdAt.toLocaleDateString(intlLocale)}</td>
                 <td className="p-4 flex space-x-3 items-center">
                    <div className="flex flex-col space-y-2">
                      <Link href={`/admin/users/${user.id}`} className="inline-flex items-center gap-1 text-blue-500 hover:underline text-sm font-medium">

@@ -166,7 +166,7 @@ export function Navbar() {
             <button
               className="lg:hidden p-2 text-primary hover:text-accent cursor-pointer transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label={t("common.toggle_menu")}
             >
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>

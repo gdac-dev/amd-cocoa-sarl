@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Dancing_Script } from "next/font/google";
+import { Inter, Dancing_Script, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { TranslationProvider } from "@/context/TranslationContext";
@@ -20,6 +20,13 @@ const dancingScript = Dancing_Script({
   subsets: ["latin"],
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "AMD Cocoa - Premium Quality Cocoa Products",
   description: "Experience the rich taste of AMD Cocoa. We offer artisanal chocolate, premium cocoa beans, rich cocoa butter, and fine cocoa powder. Elevate your culinary experience.",
@@ -34,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${dancingScript.variable} h-full antialiased`}
+      className={`${inter.variable} ${dancingScript.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <AuthProvider>

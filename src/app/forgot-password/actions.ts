@@ -4,14 +4,16 @@ import { prisma } from "@/lib/prisma";
 import { send2FACode } from "@/lib/email";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
+import { getTranslation } from "@/lib/translations";
 
 export async function requestPasswordReset(prevState: any, formData: FormData) {
+  const { t } = await getTranslation();
   const email = formData.get("email") as string;
 
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) {
     // Don't reveal if email exists or not
-    return { success: "If an account exists, a reset code has been sent." };
+    return { success: t("errors.reset_sent") };
   }
 
   const code = Math.floor(100000 + Math.random() * 900000).toString();
@@ -24,20 +26,21 @@ export async function requestPasswordReset(prevState: any, formData: FormData) {
   });
 
   await send2FACode(email, code);
-  return { success: "If an account exists, a reset code has been sent.", email };
+  return { success: t("errors.reset_sent"), email };
 }
 
 export async function resetPassword(prevState: any, formData: FormData) {
+  const { t } = await getTranslation();
   const email = formData.get("email") as string;
   const code = formData.get("code") as string;
   const newPassword = formData.get("newPassword") as string;
   const confirmPassword = formData.get("confirmPassword") as string;
 
   if (newPassword !== confirmPassword) {
-    return { error: "Passwords do not match." };
+    return { error: t("errors.passwords_mismatch") };
   }
   if (newPassword.length < 6) {
-    return { error: "Password must be at least 6 characters." };
+    return { error: t("errors.password_min") };
   }
 
   const user = await prisma.user.findUnique({ where: { email } });
@@ -47,7 +50,7 @@ export async function resetPassword(prevState: any, formData: FormData) {
     !user.twoFactorCodeExpires ||
     user.twoFactorCodeExpires < new Date()
   ) {
-    return { error: "Invalid or expired code." };
+    return { error: t("errors.invalid_or_expired_code") };
   }
 
   const passwordHash = await bcrypt.hash(newPassword, 10);

@@ -11,7 +11,7 @@ async function toggleRead(formData: FormData) {
 }
 
 export default async function AdminMessagesPage() {
-  const { t } = await getTranslation();
+  const { t, intlLocale } = await getTranslation();
   const messages = await prisma.contactMessage.findMany({
     orderBy: { createdAt: "desc" }
   });
@@ -34,7 +34,7 @@ export default async function AdminMessagesPage() {
                   <h3 className="font-bold text-lg text-primary">{msg.subject}</h3>
                   <p className="text-sm text-cocoa-500">{t("admin.from")} <span className="font-semibold text-primary">{msg.name}</span> ({msg.email})</p>
                 </div>
-                <p className="text-xs text-cocoa-400">{msg.createdAt.toLocaleString()}</p>
+                <p className="text-xs text-cocoa-400">{msg.createdAt.toLocaleString(intlLocale)}</p>
               </div>
               <p className="text-primary text-sm whitespace-pre-line mb-6 bg-beige p-4 rounded-md">{msg.message}</p>
               

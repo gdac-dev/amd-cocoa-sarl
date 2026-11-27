@@ -31,14 +31,58 @@
     "best_sellers": "Nos Meilleures Ventes",
     "best_sellers_desc": "Des sélections raffinées approuvées par les maîtres artisans. Découvrez les notes les plus fines de notre cacao.",
     "amd_diff": "La Différence AMD",
-    "amd_diff_desc": "Chaque fève est un témoignage de notre dévouement. Nous sommes en partenariat direct avec des fermes patrimoniales pour des saveurs inégalées."
+    "amd_diff_desc": "Chaque fève est un témoignage de notre dévouement. Nous sommes en partenariat direct avec des fermes patrimoniales pour des saveurs inégalées.",
+    "runway": {
+      "eyebrow": "AMD Cocoa · La Collection",
+      "title_1": "De la ferme",
+      "title_2": "à votre table.",
+      "look": "Produit",
+      "add": "Ajouter au panier",
+      "added": "Ajouté ✓",
+      "view": "Voir les détails",
+      "qty": "Quantité",
+      "in_stock": "en stock",
+      "prev": "Produit précédent",
+      "next": "Produit suivant",
+      "drag": "Faites glisser pour défiler"
+    }
   },
   "hero": {
     "title_part1": "L'Excellence du",
     "title_part2": "Cacao Premium",
     "subtitle": "Découvrez du chocolat artisanal exceptionnel, des fèves brutes et des ingrédients purs issus des meilleures origines mondiales.",
     "shop_now": "Acheter Maintenant",
-    "explore_bestsellers": "Explorer les Bestsellers"
+    "explore_bestsellers": "Explorer les Bestsellers",
+    "anim": {
+      "eyebrow": "Des meilleures fermes du Cameroun",
+      "swipe": "Glissez pour explorer",
+      "prev": "Scène précédente",
+      "next": "Scène suivante",
+      "pause": "Mettre l'animation en pause",
+      "play": "Lancer l'animation",
+      "scenes": {
+        "pod": {
+          "label": "La Cabosse",
+          "title": "Née au cœur du Cameroun",
+          "text": "Des cabosses récoltées à la main, cueillies à parfaite maturité par nos agriculteurs partenaires."
+        },
+        "beans": {
+          "label": "La Fève",
+          "title": "Fermentée, séchée au soleil, torréfiée lentement",
+          "text": "Chaque fève est patiemment transformée pour révéler des arômes riches et complexes."
+        },
+        "craft": {
+          "label": "Le Savoir-faire",
+          "title": "De la pâte au beurre pur",
+          "text": "Broyée en une pâte soyeuse, pressée en beurre de cacao pur et en poudre fine."
+        },
+        "treasure": {
+          "label": "Le Trésor",
+          "title": "L'Excellence du Cacao Premium",
+          "text": "Chocolat artisanal, beurre et poudre — élaborés pour les vrais connaisseurs."
+        }
+      }
+    }
   },
   "catalogue": {
     "title": "Catalogue",
@@ -50,7 +94,13 @@
     "filter_popularity": "Popularité",
     "add_to_cart": "Ajouter au Panier",
     "no_products": "Aucun produit trouvé.",
-    "no_products_hint": "Essayez d'autres termes de recherche ou catégories."
+    "no_products_hint": "Essayez d'autres termes de recherche ou catégories.",
+    "view_more": "Voir plus",
+    "add_short": "Ajouter",
+    "back_to_catalogue": "Retour au catalogue",
+    "uncategorized": "Non classé",
+    "total_price": "Prix Total",
+    "qty_and_unit": "Quantité & Unité :"
   },
   "cart": {
     "title": "Votre Panier",
@@ -60,7 +110,9 @@
     "remove": "Supprimer",
     "subtotal": "Sous-total",
     "shipping_taxes": "Livraison et taxes calculées à la caisse.",
-    "checkout": "Passer à la caisse"
+    "checkout": "Passer à la caisse",
+    "decrease_qty": "Diminuer la quantité",
+    "increase_qty": "Augmenter la quantité"
   },
   "auth": {
     "login_title": "Connexion Compte",
@@ -115,7 +167,17 @@
     "name": "Nom",
     "email": "E-mail",
     "message": "Message",
-    "send": "Envoyer le Message"
+    "send": "Envoyer le Message",
+    "sent_title": "Message envoyé !",
+    "sent_desc": "Merci de nous avoir contactés. Nous avons envoyé une confirmation à votre adresse e-mail et nous vous répondrons sous peu.",
+    "send_another": "Envoyer un autre message",
+    "name_label": "Nom *",
+    "email_label": "Adresse E-mail *",
+    "phone_label": "Numéro de Téléphone",
+    "optional": "(Optionnel)",
+    "message_label": "Message *",
+    "sending": "Envoi en cours...",
+    "submit_error": "Échec de l'envoi. Veuillez réessayer."
   },
   "about": {
     "intro": "Chez AMD Cocoa, nous croyons que le meilleur chocolat au monde commence par les fèves les plus extraordinaires.",
@@ -163,7 +225,16 @@
     "subtotal": "Sous-total",
     "shipping": "Livraison",
     "shipping_later": "Déterminé ultérieurement",
-    "total": "Total"
+    "total": "Total",
+    "wa_greeting": "Bonjour AMD Cocoa ! Je souhaite passer une commande :",
+    "wa_order_summary": "Récapitulatif de la commande",
+    "wa_total_due": "Total à payer",
+    "wa_customer_details": "Coordonnées du client",
+    "wa_name": "Nom",
+    "wa_phone": "Téléphone",
+    "wa_address": "Adresse",
+    "wa_city": "Ville",
+    "wa_email": "E-mail"
   },
   "seller": {
     "dashboard_title": "Tableau de Bord Vendeur",
@@ -201,7 +272,23 @@
     "new_password": "Nouveau Mot de Passe",
     "confirm_password": "Confirmer le Nouveau Mot de Passe",
     "saving": "Enregistrement...",
-    "save_changes": "Enregistrer les Modifications"
+    "save_changes": "Enregistrer les Modifications",
+    "brand_label": "AMD Vendeur",
+    "new_product_title": "Ajouter un Produit",
+    "new_product_desc": "Ajoutez un article à votre boutique.",
+    "edit_product_title": "Modifier le Produit",
+    "edit_product_desc": "Mettez à jour les détails de votre produit.",
+    "profile_updated": "Profil mis à jour avec succès !",
+    "form_name": "Nom du Produit",
+    "form_category": "Catégorie",
+    "form_select_category": "Sélectionner une catégorie...",
+    "form_price": "Prix (FCFA)",
+    "form_stock": "Stock",
+    "form_short_desc": "Description Courte",
+    "form_full_desc": "Description Complète",
+    "form_saving": "Enregistrement...",
+    "form_save": "Enregistrer le Produit",
+    "form_cancel": "Annuler"
   },
   "about_new": {
     "hero_desc": "Enraciné dans la tradition, propulsé par l'innovation. Nous apportons le meilleur cacao de qualité supérieure du cœur de l'Afrique directement au monde entier.",
@@ -330,7 +417,22 @@
     "settings_email": "Adresse E-mail",
     "settings_password": "Nouveau Mot de Passe",
     "settings_password_hint": "Laisser vide pour garder le mot de passe actuel",
-    "settings_save": "Enregistrer et Se Reconnecter"
+    "settings_save": "Enregistrer et Se Reconnecter",
+    "new_product_desc": "Ajouter un nouveau produit au catalogue.",
+    "edit_product_title": "Modifier le Produit",
+    "edit_product_desc": "Mettre à jour les détails, le prix et le stock du produit.",
+    "back_to_users": "Retour aux Utilisateurs",
+    "joined": "Inscrit le",
+    "email_verified": "E-mail Vérifié",
+    "unverified": "Non vérifié",
+    "seller_approved": "Vendeur Approuvé",
+    "pending_approval": "En attente d'approbation",
+    "active": "Actif",
+    "deactivate_account": "Désactiver le Compte",
+    "activate_account": "Activer le Compte",
+    "delete_user_completely": "Supprimer Définitivement l'Utilisateur",
+    "listed_products": "Produits Listés ({count})",
+    "user_no_products": "Cet utilisateur n'a encore listé aucun produit."
   },
   "product_form": {
     "product_name": "Nom du Produit",
@@ -355,12 +457,58 @@
     "placeholder": "Posez une question...",
     "thinking": "Réflexion...",
     "fallback": "Désolé, je n'ai pas pu traiter votre demande pour le moment. Veuillez réessayer ou contacter notre équipe de support.",
-    "error_logged": "J'ai noté votre question pour que notre équipe de support puisse l'examiner."
+    "error_logged": "J'ai noté votre question pour que notre équipe de support puisse l'examiner.",
+    "toggle_chat": "Ouvrir/fermer le chatbot",
+    "whatsapp_aria": "Nous contacter sur WhatsApp"
   },
   "payment_methods": {
     "mobile_money": "Mobile Money",
     "orange_money": "Orange Money",
     "cash_on_delivery": "Paiement à la Livraison",
     "bank_transfer": "Virement Bancaire"
+  },
+  "common": {
+    "close": "Fermer",
+    "logo_alt": "Logo AMD",
+    "product_alt": "Produit",
+    "not_available": "N/D",
+    "in_stock_count": "{count} en stock",
+    "toggle_menu": "Ouvrir/fermer le menu"
+  },
+  "roles": {
+    "USER": "Client",
+    "ADMIN": "Administrateur"
+  },
+  "order_status": {
+    "PENDING": "En attente",
+    "PAID": "Payée",
+    "SHIPPED": "Expédiée",
+    "DELIVERED": "Livrée",
+    "CANCELLED": "Annulée"
+  },
+  "errors": {
+    "unauthorized": "Non autorisé.",
+    "user_not_found": "Utilisateur introuvable.",
+    "passwords_mismatch": "Les nouveaux mots de passe ne correspondent pas.",
+    "password_min": "Le mot de passe doit contenir au moins 6 caractères.",
+    "current_password_required": "Le mot de passe actuel est requis pour en définir un nouveau.",
+    "current_password_incorrect": "Le mot de passe actuel est incorrect.",
+    "no_changes": "Aucune modification à enregistrer.",
+    "invalid_credentials": "Identifiants invalides.",
+    "verify_email_first": "Veuillez d'abord vérifier votre e-mail.",
+    "invalid_or_expired_code": "Code invalide ou expiré.",
+    "complete_recaptcha": "Veuillez valider le reCAPTCHA.",
+    "user_exists": "Un utilisateur existe déjà avec cet e-mail.",
+    "server_error": "Erreur interne du serveur.",
+    "missing_email_or_code": "E-mail ou code manquant.",
+    "account_not_found": "Compte introuvable. Veuillez vous réinscrire.",
+    "no_active_code": "Aucun code actif trouvé. Veuillez en demander un nouveau.",
+    "code_expired": "Le code a expiré. Veuillez en demander un nouveau.",
+    "incorrect_code": "Code incorrect. Veuillez réessayer.",
+    "email_missing_register": "L'adresse e-mail est manquante. Veuillez revenir en arrière et vous réinscrire.",
+    "no_account_email": "Aucun compte trouvé avec cet e-mail.",
+    "email_send_failed": "Échec de l'envoi de l'e-mail de vérification. Veuillez réessayer dans un instant.",
+    "reset_sent": "Si un compte existe, un code de réinitialisation a été envoyé.",
+    "resend_success": "Un nouveau code de vérification a été envoyé."
   }
 }

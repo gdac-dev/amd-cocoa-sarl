@@ -22,5 +22,8 @@ export async function getTranslation() {
     return current as string;
   };
 
-  return { t, locale };
+  // BCP 47 locale for Intl date/number formatting
+  const intlLocale = locale === "fr" ? "fr-FR" : "en-US";
+
+  return { t, locale, intlLocale };
 }

@@ -45,7 +45,7 @@ export default async function SellerProductsPage() {
               <tr key={product.id} className="hover:bg-amber-50/20">
                 <td className="p-4">
                    <div className="h-12 w-12 bg-cocoa-100 rounded overflow-hidden relative">
-                     <Image src={product.image || "/media__1775744053671.png"} fill alt="Product" className="object-cover" />
+                     <Image src={product.image || "/media__1775744053671.png"} fill alt={t("common.product_alt")} className="object-cover" />
                    </div>
                 </td>
                 <td className="p-4">

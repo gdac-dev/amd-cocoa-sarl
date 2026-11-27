@@ -36,7 +36,7 @@ export default function CheckoutPage() {
         <p className="text-cocoa-500 mb-8">{t("checkout.empty_subtitle")}</p>
         <Link 
           href="/catalogue" 
-          className="px-8 py-3 bg-accent text-primary font-bold rounded hover:bg-[#d4a844] transition-colors"
+          className="px-8 py-3 bg-accent text-white font-bold rounded hover:bg-accent-secondary transition-colors"
         >
           {t("checkout.return_shop")}
         </Link>
@@ -73,23 +73,29 @@ export default function CheckoutPage() {
     }
 
     // Construct message
-    let message = `Hello AMD Cocoa, I would like to place a new order!\n\n`;
-    message += `*Order Summary:*\n`;
+    const paymentLabels: Record<string, string> = {
+      "Mobile Money": t("payment_methods.mobile_money"),
+      "Orange Money": t("payment_methods.orange_money"),
+      "Cash on Delivery": t("payment_methods.cash_on_delivery"),
+      "Bank Transfer": t("payment_methods.bank_transfer"),
+    };
+    let message = `${t("checkout.wa_greeting")}\n\n`;
+    message += `*${t("checkout.wa_order_summary")}:*\n`;
     items.forEach(item => {
       message += `- ${item.quantity}x ${item.name} (${(item.price * item.quantity).toFixed(0)} FCFA)\n`;
     });
-    message += `\n*Total Due: ${totalPrice.toFixed(0)} FCFA*\n\n`;
+    message += `\n*${t("checkout.wa_total_due")}: ${totalPrice.toFixed(0)} FCFA*\n\n`;
     
-    message += `*Customer Details:*\n`;
-    message += `Name: ${formData.fullName}\n`;
-    message += `Phone: ${formData.phone}\n`;
-    message += `Address: ${formData.address}\n`;
-    message += `City: ${formData.city}\n`;
+    message += `*${t("checkout.wa_customer_details")}:*\n`;
+    message += `${t("checkout.wa_name")}: ${formData.fullName}\n`;
+    message += `${t("checkout.wa_phone")}: ${formData.phone}\n`;
+    message += `${t("checkout.wa_address")}: ${formData.address}\n`;
+    message += `${t("checkout.wa_city")}: ${formData.city}\n`;
     if (formData.email) {
-      message += `Email: ${formData.email}\n`;
+      message += `${t("checkout.wa_email")}: ${formData.email}\n`;
     }
     
-    message += `\n*Payment Method:* ${paymentMethod}\n`;
+    message += `\n*${t("checkout.payment_title")}:* ${paymentLabels[paymentMethod] || paymentMethod}\n`;
 
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/237653522435?text=${encodedMessage}`;
@@ -170,7 +176,7 @@ export default function CheckoutPage() {
               {/* Submit Button */}
               <button 
                 type="submit" 
-                className="w-full flex items-center justify-center px-8 py-5 text-lg font-bold rounded-md text-primary bg-accent hover:bg-[#d4a844] hover:-translate-y-0.5 shadow-lg shadow-accent/30 transition-all active:scale-[0.98]"
+                className="w-full flex items-center justify-center px-8 py-5 text-lg font-bold rounded-md text-white bg-accent hover:bg-accent-secondary hover:-translate-y-0.5 shadow-lg shadow-accent/30 transition-all active:scale-[0.98]"
               >
                 {t("checkout.confirm_btn")}
                 <ArrowRight className="ml-2 h-5 w-5" />

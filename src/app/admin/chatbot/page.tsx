@@ -11,7 +11,7 @@ async function deleteLog(formData: FormData) {
 }
 
 export default async function AdminChatbotLogsPage() {
-  const { t } = await getTranslation();
+  const { t, intlLocale } = await getTranslation();
   const logs = await prisma.chatbotLog.findMany({
     orderBy: { createdAt: "desc" }
   });
@@ -38,11 +38,11 @@ export default async function AdminChatbotLogsPage() {
                 <td className="p-4">
                    <p className="font-medium text-primary text-sm whitespace-pre-wrap">&quot;{log.query}&quot;</p>
                 </td>
-                <td className="p-4 text-sm text-cocoa-500">{log.createdAt.toLocaleString()}</td>
+                <td className="p-4 text-sm text-cocoa-500">{log.createdAt.toLocaleString(intlLocale)}</td>
                 <td className="p-4 flex space-x-3 items-center">
                    <form action={deleteLog}>
                      <input type="hidden" name="id" value={log.id} />
-                     <button type="submit" className="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-50 transition-colors">
+                     <button type="submit" aria-label={t("admin.delete")} title={t("admin.delete")} className="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-50 transition-colors">
                        <Trash2 className="w-4 h-4" />
                      </button>
                    </form>

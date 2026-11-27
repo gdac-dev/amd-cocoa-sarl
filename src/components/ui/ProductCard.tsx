@@ -59,7 +59,7 @@ export function ProductCard({ product }: ProductCardProps) {
             className="flex items-center justify-center space-x-1.5 bg-amber-50 text-amber-700 border border-amber-200 py-2.5 px-3 rounded-md font-bold hover:bg-amber-100 transition-colors"
           >
             <Eye className="w-4 h-4" />
-            <span className="text-sm line-clamp-1">Voir plus</span>
+            <span className="text-sm line-clamp-1">{t("catalogue.view_more")}</span>
           </Link>
 
           <button
@@ -67,7 +67,7 @@ export function ProductCard({ product }: ProductCardProps) {
             className="flex items-center justify-center space-x-1.5 bg-primary text-white py-2.5 px-3 rounded-md font-bold hover:bg-primary-light transition-all active:scale-95 shadow-sm"
           >
             <ShoppingCart className="w-4 h-4" />
-            <span className="text-sm line-clamp-1">Ajouter</span>
+            <span className="text-sm line-clamp-1">{t("catalogue.add_short")}</span>
           </button>
         </div>
       </div>

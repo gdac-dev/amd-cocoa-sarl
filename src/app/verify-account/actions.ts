@@ -2,21 +2,23 @@
 
 import { prisma } from "@/lib/prisma";
 import { send2FACode } from "@/lib/email";
+import { getTranslation } from "@/lib/translations";
 
 export async function verifyAccountCode(prevState: any, formData: FormData) {
+  const { t } = await getTranslation();
   const email = (formData.get("email") as string)?.trim();
   const code = (formData.get("code") as string)?.trim();
 
   console.log(`[VERIFY] Attempt — email: "${email}", code: "${code}"`);
 
   if (!email || !code) {
-    return { error: "Missing email or code." };
+    return { error: t("errors.missing_email_or_code") };
   }
 
   const user = await prisma.user.findUnique({ where: { email } });
 
   if (!user) {
-    return { error: "Account not found. Please register again." };
+    return { error: t("errors.account_not_found") };
   }
 
   if (user.isEmailVerified) {
@@ -25,15 +27,15 @@ export async function verifyAccountCode(prevState: any, formData: FormData) {
   }
 
   if (!user.twoFactorCode || !user.twoFactorCodeExpires) {
-    return { error: "No active code found. Please request a new one." };
+    return { error: t("errors.no_active_code") };
   }
 
   if (user.twoFactorCodeExpires < new Date()) {
-    return { error: "Code has expired. Please request a new one." };
+    return { error: t("errors.code_expired") };
   }
 
   if (user.twoFactorCode !== code) {
-    return { error: "Incorrect code. Please try again." };
+    return { error: t("errors.incorrect_code") };
   }
 
   // ✅ Code is valid — mark as verified and clear the code
@@ -53,18 +55,19 @@ export async function verifyAccountCode(prevState: any, formData: FormData) {
 }
 
 export async function resendVerificationCode(prevState: any, formData: FormData) {
+  const { t } = await getTranslation();
   const email = (formData.get("email") as string)?.trim();
 
   console.log(`[RESEND] Request for email: "${email}"`);
 
   if (!email) {
-    return { error: "Email address is missing. Please go back and register again." };
+    return { error: t("errors.email_missing_register") };
   }
 
   const user = await prisma.user.findUnique({ where: { email } });
 
   if (!user) {
-    return { error: "No account found with this email." };
+    return { error: t("errors.no_account_email") };
   }
 
   // If already verified, no need to resend — redirect to login
@@ -86,8 +89,8 @@ export async function resendVerificationCode(prevState: any, formData: FormData)
     await send2FACode(email, code);
   } catch (emailError: any) {
     console.error("Email resend failed:", emailError.message);
-    return { error: "Failed to send verification email. Please try again in a moment." };
+    return { error: t("errors.email_send_failed") };
   }
 
-  return { success: "A new verification code has been sent." };
+  return { success: t("errors.resend_success") };
 }

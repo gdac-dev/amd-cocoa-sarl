@@ -4,8 +4,10 @@ import { prisma } from "@/lib/prisma";
 import { send2FACode } from "@/lib/email";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
+import { getTranslation } from "@/lib/translations";
 
 export async function registerUser(prevState: any, formData: FormData) {
+  const { t } = await getTranslation();
   const name = formData.get("name") as string;
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
@@ -14,13 +16,13 @@ export async function registerUser(prevState: any, formData: FormData) {
   const recaptchaToken = formData.get("g-recaptcha-response") as string;
 
   if (!recaptchaToken) {
-    return { error: "Please complete the reCAPTCHA." };
+    return { error: t("errors.complete_recaptcha") };
   }
 
   try {
     const existingUser = await prisma.user.findUnique({ where: { email } });
     if (existingUser) {
-      return { error: "User already exists with this email." };
+      return { error: t("errors.user_exists") };
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
@@ -58,7 +60,7 @@ export async function registerUser(prevState: any, formData: FormData) {
       throw error;
     }
     console.error("Error creating user:", error);
-    return { error: "Internal server error." };
+    return { error: t("errors.server_error") };
   }
 
   // Redirect to email verification page with the email in the URL

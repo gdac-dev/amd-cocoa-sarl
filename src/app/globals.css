@@ -55,3 +55,37 @@ body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* ---------- Animated home hero ---------- */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes hero-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate3d(30px, -85vh, 0); opacity: 0; }
+}
+@keyframes hero-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.5; }
+  50% { opacity: 0.85; }
+  100% { transform: translate3d(8vw, -4vh, 0) scale(1.15); opacity: 0.5; }
+}
+.hero-spark {
+  background: #f3d48a;
+  box-shadow: 0 0 6px 2px rgba(212, 168, 83, 0.7);
+  animation-name: hero-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+.hero-smoke {
+  background: radial-gradient(closest-side, rgba(255, 236, 214, 0.12), transparent);
+  filter: blur(40px);
+  animation: hero-drift 18s ease-in-out infinite alternate;
+}
+.hero-smoke--2 { animation-duration: 23s; animation-direction: alternate-reverse; }
+.hero-smoke--3 { animation-duration: 27s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-spark, .hero-smoke { animation: none; display: none; }
+}

@@ -17,10 +17,13 @@ async function processImage(formData: FormData): Promise<string | null> {
   
   try {
     await fs.mkdir(uploadDir, { recursive: true });
-  } catch (e) {}
-  
-  await fs.writeFile(path.join(uploadDir, fileName), buffer);
-  return `/uploads/${fileName}`;
+    await fs.writeFile(path.join(uploadDir, fileName), buffer);
+    return `/uploads/${fileName}`;
+  } catch {
+    // Vercel / serverless filesystems are read-only; fall back to a Data URL in Postgres
+    const mime = image.type || "image/jpeg";
+    return `data:${mime};base64,${buffer.toString("base64")}`;
+  }
 }
 
 export async function createProduct(formData: FormData) {

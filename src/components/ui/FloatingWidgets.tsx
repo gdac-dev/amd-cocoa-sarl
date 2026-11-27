@@ -104,7 +104,7 @@ export function FloatingWidgets() {
           <div className="flex-1 overflow-y-auto p-4 bg-beige space-y-4">
             {messages.map((msg, idx) => (
               <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${msg.role === "user" ? "bg-accent text-primary rounded-br-none" : "bg-white border border-cocoa-100 text-primary rounded-bl-none shadow-sm"}`}>
+                <div className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${msg.role === "user" ? "bg-accent text-white rounded-br-none" : "bg-white border border-cocoa-100 text-primary rounded-bl-none shadow-sm"}`}>
                   {msg.text}
                 </div>
               </div>
@@ -148,7 +148,7 @@ export function FloatingWidgets() {
           onClick={() => setIsChatOpen((prev) => !prev)}
           className={`p-4 rounded-full shadow-xl transition-transform hover:scale-110 flex items-center justify-center
             ${isChatOpen ? 'bg-cocoa-500 text-white' : 'bg-primary text-white'}`}
-          aria-label="Toggle Chatbot"
+          aria-label={t("chatbot.toggle_chat")}
         >
           {isChatOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
         </button>
@@ -159,7 +159,7 @@ export function FloatingWidgets() {
           target="_blank" 
           rel="noopener noreferrer"
           className="bg-[#25D366] text-white p-4 rounded-full shadow-xl transition-transform hover:scale-110 flex items-center justify-center"
-          aria-label="Contact us on WhatsApp"
+          aria-label={t("chatbot.whatsapp_aria")}
         >
           {/* WhatsApp icon using plain SVG path to avoid heavy imports */}
           <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden="true">
