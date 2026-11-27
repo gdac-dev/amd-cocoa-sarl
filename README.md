@@ -1,12 +1,14 @@
 # AMD Cocoa Sarl
 
-A premium, full-stack, bilingual (English & French) E-Commerce Web Application specifically tailored for high-end cocoa products directly from Cameroon. Handcrafted for B2C & B2B interactions, integrating modern front-end architectures with a robust SQLite-backed Node backend.
+**Live Demo:** https://amd-cocoa-sarl.vercel.app/
+
+A premium, full-stack, bilingual (English & French) E-Commerce Web Application specifically tailored for high-end cocoa products directly from Cameroon. Handcrafted for B2C & B2B interactions, integrating Next.js 16 (App Router) with a Neon PostgreSQL database and Vercel deployment.
 
 ## Features
 
 - **Full Bilingual Capabilities**: Built entirely with dynamic localized Context API arrays offering English & French universally across all interfaces.
 - **Role-Based Workflows**: Includes isolated endpoints for Customers, individual Sellers, and high-level Administrators.
-- **Robust Prisma Backend**: Integrated SQLite database tracking products, categorized assets, user security tokens, and dynamic chatbot logs.
+- **Robust Prisma & Neon Postgres Backend**: PostgreSQL database tracking products, categories, orders, user security tokens, contact messages, and dynamic chatbot logs.
 - **NextAuth Integration**: Modern session tracking leveraging bcrypt password hashing alongside 2-Factor Email Authentication workflows.
 - **Professional Logistical Maps**: Highly detailed static directories establishing international freight matrices & fair trade partner alignments.
 - **Floating Intelligent Nav Widgets**: Natively bundled with a contextual ChatBot and a secure end-to-end encrypted WhatsApp ordering forwarder.
@@ -32,7 +34,9 @@ A premium, full-stack, bilingual (English & French) E-Commerce Web Application s
 ## Setup Instructions
 1. Run `npm install` to hydrate all dependencies natively.
 2. Initialize your database structures using `npx prisma db push`.
-3. Feed the `.env` directory utilizing the identical mapping provided below:
-   - `NEXTAUTH_SECRET`
-   - `SMTP_USER` / `SMTP_HOST` / `SMTP_PASS` 
+3. Configure `.env` with the required environment variables:
+   - `DATABASE_URL` / `DATABASE_URL_UNPOOLED` (Neon PostgreSQL)
+   - `NEXTAUTH_SECRET` / `NEXTAUTH_URL`
+   - `BREVO_API_KEY` / `RESEND_API_KEY` / `RESEND_FROM_EMAIL` / `ADMIN_EMAIL`
+   - `GEMINI_API_KEY`
 4. Trigger the server via `npm run dev`. Navigate out to `http://localhost:3000` to execute testing locally.
